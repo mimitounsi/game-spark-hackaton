@@ -1,0 +1,264 @@
+[gd_scene load_steps=2 format=3 uid="uid://doctor_scene"]
+
+[ext_resource type="Script" path="res://scripts/doctor_scene.gd" id="1_drscn"]
+
+[node name="DoctorScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_drscn")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 70.0
+text = "L'ULTIME DOSE — PARTIE 1 : LE MÉDECIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="PanelIntro" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -220.0
+offset_right = 380.0
+offset_bottom = 220.0
+theme_override_constants/separation = 18
+
+[node name="LblIntro" type="RichTextLabel" parent="PanelIntro"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[center][b]SITUATION D'URGENCE[/b][/center]
+
+Le virus s'est répandu dans la ville. En tant que [color=cyan]Médecin[/color], vous dirigez le seul poste de triage encore opérationnel.
+
+Vous devez prendre des décisions difficiles : qui soigner en priorité, quelles ressources envoyer au convoi militaire qui escortera les survivants jusqu'au laboratoire secret.
+
+[color=yellow]Vos choix influenceront directement la suite de la mission.[/color]
+
+Vos ressources médicales sont limitées. Chaque décision compte."
+theme_override_font_sizes/normal_font_size = 16
+
+[node name="BtnStart" type="Button" parent="PanelIntro"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Commencer le Triage →"
+theme_override_font_sizes/font_size = 18
+
+[node name="PanelDilemma1" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -230.0
+offset_right = 380.0
+offset_bottom = 230.0
+theme_override_constants/separation = 20
+visible = false
+
+[node name="LblD1Title" type="Label" parent="PanelDilemma1"]
+layout_mode = 2
+text = "DILEMME 1 — GROUPE vs INDIVIDU"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="LblD1Text" type="RichTextLabel" parent="PanelDilemma1"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Parmi les blessés graves, il vous reste des fournitures pour [b]un seul traitement lourd[/b].
+
+[color=cyan]Option A — Le Scientifique :[/color] Biologiste spécialisé en virologie. S'il survit, il pourra aider à réparer le laboratoire en Partie 3, [b]accélérant la fabrication du vaccin[/b].
+
+[color=yellow]Option B — 5 Civils :[/color] Une famille avec trois enfants et deux adultes valides. Les sauver [b]renforce le moral de toute l'équipe[/b], mais vous perdez l'expertise du scientifique.
+
+[i]Qui choisissez-vous de sauver ?[/i]"
+theme_override_font_sizes/normal_font_size = 15
+
+[node name="HBoxD1" type="HBoxContainer" parent="PanelDilemma1"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="BtnScientist" type="Button" parent="PanelDilemma1/HBoxD1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sauver le Scientifique"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+
+[node name="BtnCivilians" type="Button" parent="PanelDilemma1/HBoxD1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sauver 5 Civils"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+
+[node name="PanelDilemma2" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -230.0
+offset_right = 380.0
+offset_bottom = 230.0
+theme_override_constants/separation = 20
+visible = false
+
+[node name="LblD2Title" type="Label" parent="PanelDilemma2"]
+layout_mode = 2
+text = "DILEMME 2 — SOIGNER L'ENNEMI ?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="LblD2Text" type="RichTextLabel" parent="PanelDilemma2"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Un homme armé — clairement membre d'un groupe hostile — est amené dans votre poste de triage, grièvement blessé.
+
+[color=orange]Soigner :[/color] Vous respectez le serment d'Hippocrate. Il survit. Mais peut-il devenir une menace pour le convoi plus tard ? [b]Risque de trahison en Partie 3.[/b]
+
+[color=green]Refuser :[/color] Décision pragmatique. Vous préservez vos ressources pour les alliés. [b]Aucun risque de trahison, mais votre équipe remet en question vos valeurs.[/b]
+
+[i]Que faites-vous ?[/i]"
+theme_override_font_sizes/normal_font_size = 15
+
+[node name="HBoxD2" type="HBoxContainer" parent="PanelDilemma2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="BtnHeal" type="Button" parent="PanelDilemma2/HBoxD2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Soigner l'Ennemi"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.65, 0.3, 1)
+
+[node name="BtnRefuse" type="Button" parent="PanelDilemma2/HBoxD2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Refuser de Soigner"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 1, 0.5, 1)
+
+[node name="PanelResources" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -200.0
+offset_right = 380.0
+offset_bottom = 200.0
+theme_override_constants/separation = 20
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="PanelResources"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LblResTitle" type="Label" parent="PanelResources/VBox"]
+layout_mode = 2
+text = "ALLOCATION DES RESSOURCES MÉDICALES"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="LblResText" type="RichTextLabel" parent="PanelResources/VBox"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Vous disposez de [b]10 unités[/b] de fournitures médicales. Combien en envoyez-vous avec le convoi militaire ?\n\n[color=yellow]Plus vous en envoyez, plus le soldat aura de ressources — mais votre poste de triage s'affaiblit.[/color]"
+theme_override_font_sizes/normal_font_size = 15
+
+[node name="SliderRes" type="HSlider" parent="PanelResources/VBox"]
+layout_mode = 2
+min_value = 0.0
+max_value = 10.0
+step = 1.0
+value = 10.0
+
+[node name="LblResValue" type="Label" parent="PanelResources/VBox"]
+layout_mode = 2
+text = "10 / 10"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="BtnConfirmResources" type="Button" parent="PanelResources/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Confirmer l'Allocation →"
+theme_override_font_sizes/font_size = 17
+
+[node name="PanelSummary" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -230.0
+offset_right = 380.0
+offset_bottom = 230.0
+theme_override_constants/separation = 24
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="PanelSummary"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="LblSummaryTitle" type="Label" parent="PanelSummary/VBox"]
+layout_mode = 2
+text = "LE CONVOI EST PRÊT"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="LblSummary" type="RichTextLabel" parent="PanelSummary/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = ""
+theme_override_font_sizes/normal_font_size = 15
+
+[node name="BtnSendConvoy" type="Button" parent="PanelSummary/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Lancer la Mission du Médecin →"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+
+[connection signal="pressed" from="PanelIntro/BtnStart" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="PanelDilemma1/HBoxD1/BtnScientist" to="." method="_on_btn_scientist_pressed"]
+[connection signal="pressed" from="PanelDilemma1/HBoxD1/BtnCivilians" to="." method="_on_btn_civilians_pressed"]
+[connection signal="pressed" from="PanelDilemma2/HBoxD2/BtnHeal" to="." method="_on_btn_heal_pressed"]
+[connection signal="pressed" from="PanelDilemma2/HBoxD2/BtnRefuse" to="." method="_on_btn_refuse_pressed"]
+[connection signal="pressed" from="PanelResources/VBox/BtnConfirmResources" to="." method="_on_btn_confirm_resources_pressed"]
+[connection signal="pressed" from="PanelSummary/VBox/BtnSendConvoy" to="." method="_on_btn_send_convoy_pressed"]

@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://doctor_level"]
+
+[ext_resource type="Script" path="res://scripts/doctor_level.gd" id="1_dlvl"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.72, 0.60, 1)
+ambient_light_energy = 1.4
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.3
+fog_enabled = true
+fog_density = 0.004
+fog_color = Color(0.6, 0.85, 0.65, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
+size = Vector3(4, 4, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_trigger"]
+size = Vector3(4, 4, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.22, 0.38, 0.24, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gate"]
+size = Vector3(4, 4, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gate"]
+albedo_color = Color(0.8, 0.2, 0.2, 1)
+emission_enabled = true
+emission = Color(0.5, 0.05, 0.05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleHUD"]
+bg_color = Color(0.04, 0.06, 0.04, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="DoctorLevel" type="Node3D"]
+script = ExtResource("1_dlvl")
+
+; ── Environment ───────────────────────────────────────────────────────────────
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 12, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+; ── Ground ────────────────────────────────────────────────────────────────────
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_floor")
+position = Vector3(0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_1")
+material_override = SubResource("Mat_floor")
+
+; ── Player ────────────────────────────────────────────────────────────────────
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("BoxShape3D_gate")
+position = Vector3(0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 1.7, 0)
+
+; ── Gate ──────────────────────────────────────────────────────────────────────
+[node name="Gate" type="Node3D" parent="."]
+position = Vector3(0, 2, -16)
+
+[node name="GateMesh" type="MeshInstance3D" parent="Gate"]
+mesh = SubResource("BoxMesh_gate")
+material_override = SubResource("Mat_gate")
+
+[node name="GateCollision" type="StaticBody3D" parent="Gate"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateCollision"]
+shape = SubResource("BoxShape3D_gate")
+
+[node name="GateArea" type="Area3D" parent="Gate"]
+position = Vector3(0, 0, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateArea"]
+shape = SubResource("BoxShape3D_gate_trigger")
+
+[node name="GateLabel" type="Label3D" parent="Gate"]
+position = Vector3(0, 3, 0)
+text = "PORTAIL — Soignez tous les patients !"
+font_size = 32
+modulate = Color(1, 0.4, 0.4, 1)
+
+; ── Supply container (children added at runtime) ──────────────────────────────
+[node name="Supplies" type="Node3D" parent="."]
+
+; ── Patient container (children added at runtime) ─────────────────────────────
+[node name="Patients" type="Node3D" parent="."]
+
+; ── Timer ─────────────────────────────────────────────────────────────────────
+[node name="MissionTimer" type="Timer" parent="."]
+wait_time = 180.0
+one_shot = true
+
+; ── HUD ───────────────────────────────────────────────────────────────────────
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="LblStatus" type="RichTextLabel" parent="HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 880.0
+offset_bottom = 80.0
+bbcode_enabled = true
+text = "💊 Fournitures : 0   |   🏥 Patients sauvés : 0 / 4"
+theme_override_font_sizes/normal_font_size = 20
+
+[node name="LblTimer" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 84.0
+offset_right = 300.0
+offset_bottom = 120.0
+text = "⏱ 3:00"
+theme_override_font_sizes/font_size = 22
+
+[node name="LblMissionTitle" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 50.0
+text = "NIVEAU 1 — MISSION MÉDECIN : Collectez les fournitures et soignez les patients"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+modulate = Color(0.6, 1.0, 0.7, 1)
+
+; ── Signal connections ────────────────────────────────────────────────────────
+[connection signal="body_entered" from="Gate/GateArea" to="." method="_on_gate_area_body_entered"]

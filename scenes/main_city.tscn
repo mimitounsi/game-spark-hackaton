@@ -1,0 +1,301 @@
+[gd_scene format=3 uid="uid://cyhli0iiriv5v"]
+
+[ext_resource type="PackedScene" uid="uid://c3ek2skyceyg2" path="res://assets/city/gltf/base.gltf" id="1"]
+[ext_resource type="PackedScene" uid="uid://lea1f7fw22ho" path="res://assets/city/gltf/road_straight.gltf" id="2"]
+[ext_resource type="PackedScene" uid="uid://xc80fmbeciog" path="res://assets/city/gltf/road_corner.gltf" id="3"]
+[ext_resource type="PackedScene" uid="uid://b4mk7fnpgxtqi" path="res://assets/city/gltf/road_junction.gltf" id="4"]
+[ext_resource type="PackedScene" uid="uid://da8h8ussjt8h1" path="res://assets/city/gltf/building_A.gltf" id="5"]
+[ext_resource type="PackedScene" uid="uid://bpq1uphtdnyp" path="res://assets/city/gltf/building_B.gltf" id="6"]
+[ext_resource type="PackedScene" uid="uid://dyn0e1i07k7on" path="res://assets/city/gltf/building_C.gltf" id="7"]
+[ext_resource type="PackedScene" uid="uid://ca4wbxnrjw3sm" path="res://assets/city/gltf/building_D.gltf" id="8"]
+[ext_resource type="PackedScene" uid="uid://blyot5ym1jawy" path="res://assets/city/gltf/building_E.gltf" id="9"]
+[ext_resource type="PackedScene" uid="uid://7o2eamgwys7b" path="res://assets/city/gltf/building_F.gltf" id="10"]
+[ext_resource type="PackedScene" uid="uid://sktosojk7m1v" path="res://assets/city/gltf/building_G.gltf" id="11"]
+[ext_resource type="PackedScene" uid="uid://o3nkfthx0wht" path="res://assets/city/gltf/building_H.gltf" id="12"]
+[ext_resource type="PackedScene" uid="uid://02cupiuy6erl" path="res://assets/city/gltf/car_police.gltf" id="13"]
+[ext_resource type="PackedScene" uid="uid://dgfkc2jqljq2x" path="res://assets/city/gltf/car_taxi.gltf" id="14"]
+[ext_resource type="PackedScene" uid="uid://d4gs3305em4cc" path="res://assets/city/gltf/car_sedan.gltf" id="15"]
+[ext_resource type="PackedScene" uid="uid://cmnxkuttt8rc4" path="res://assets/city/gltf/car_stationwagon.gltf" id="16"]
+[ext_resource type="PackedScene" uid="uid://bujyy2ldkllp3" path="res://assets/city/gltf/streetlight.gltf" id="17"]
+[ext_resource type="PackedScene" uid="uid://c3d7d6ykb2bqi" path="res://assets/city/gltf/bench.gltf" id="18"]
+[ext_resource type="PackedScene" uid="uid://c43184ffs71d8" path="res://assets/city/gltf/dumpster.gltf" id="19"]
+[ext_resource type="PackedScene" uid="uid://d3pch1ku81kx" path="res://assets/city/gltf/watertower.gltf" id="20"]
+[ext_resource type="PackedScene" uid="uid://ctelkbhuhaow0" path="res://assets/city/gltf/road_tsplit.gltf" id="21"]
+[ext_resource type="PackedScene" uid="uid://chsjqeijumva3" path="res://assets/city/gltf/road_straight_crossing.gltf" id="22"]
+[ext_resource type="PackedScene" uid="uid://dewwk67ipnr5l" path="res://assets/city/gltf/trafficlight_A.gltf" id="23"]
+[ext_resource type="PackedScene" uid="uid://bptt58hn3bj8d" path="res://assets/city/gltf/firehydrant.gltf" id="24"]
+[ext_resource type="PackedScene" uid="uid://cevss0ctmkxb4" path="res://assets/city/gltf/bush.gltf" id="25"]
+[ext_resource type="PackedScene" uid="uid://bhxnunc3tivvv" path="res://assets/forest/gltf/tiles/base/hex_grass.gltf" id="26"]
+[ext_resource type="PackedScene" uid="uid://boxxttgn7o6xb" path="res://assets/forest/gltf/decoration/nature/trees_A_large.gltf" id="27"]
+[ext_resource type="PackedScene" uid="uid://7koi1q266i50" path="res://assets/forest/gltf/decoration/nature/trees_B_medium.gltf" id="28"]
+[ext_resource type="PackedScene" uid="uid://btr5mj7yqsh44" path="res://assets/lab/gltf/terrain_low.gltf" id="29"]
+[ext_resource type="PackedScene" uid="uid://g6qos6y3dhqw" path="res://assets/lab/gltf/basemodule_A.gltf" id="30"]
+[ext_resource type="PackedScene" uid="uid://cvi6n0b6bglr0" path="res://assets/lab/gltf/structure_tall.gltf" id="31"]
+[ext_resource type="PackedScene" uid="uid://0x8xjqm0y8tj" path="res://assets/lab/gltf/spacetruck_large.gltf" id="32"]
+[ext_resource type="PackedScene" uid="uid://vfpe0f3m8hgm" path="res://assets/characters/gltf/Knight.glb" id="33"]
+[ext_resource type="PackedScene" uid="uid://bk2uqy7wmt7xb" path="res://assets/characters/gltf/Ranger.glb" id="34"]
+[ext_resource type="PackedScene" uid="uid://0i07lo6fh307" path="res://assets/zombies/gltf/Skeleton_Warrior.glb" id="35"]
+[ext_resource type="PackedScene" uid="uid://6jqcpsvn4077" path="res://assets/zombies/gltf/Skeleton_Minion.glb" id="36"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+
+[node name="MainCity" type="Node3D" unique_id=1937253365]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1031966077]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1054579285]
+transform = Transform3D(0.819152, -0.538986, 0.196175, 0, 0.34202, 0.939693, -0.573576, -0.769751, 0.280166, 0, 18, 0)
+light_energy = 1.7
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="." unique_id=1065017930]
+transform = Transform3D(-0.707107, -0.353553, -0.612372, 0, 0.866025, -0.5, 0.707107, -0.353553, -0.612372, 0, 12, 0)
+light_color = Color(0.62, 0.73, 0.9, 1)
+light_energy = 0.35
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=773531509]
+transform = Transform3D(0.939693, 0, -0.34202, -0.17101, 0.866025, -0.469846, 0.296198, 0.5, 0.813798, 120, 88, 150)
+current = true
+fov = 48.0
+
+[node name="CityDistrict" type="Node3D" parent="." unique_id=1155532883]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+
+[node name="BlockCenter" parent="CityDistrict" unique_id=90619310 instance=ExtResource("1")]
+
+[node name="BlockNorth" parent="CityDistrict" unique_id=1796205691 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="BlockSouth" parent="CityDistrict" unique_id=1907328288 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="BlockWest" parent="CityDistrict" unique_id=1686314714 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
+
+[node name="BlockEast" parent="CityDistrict" unique_id=785653585 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="CrossingCenter" parent="CityDistrict" unique_id=293447789 instance=ExtResource("22")]
+
+[node name="NorthRoadA" parent="CityDistrict" unique_id=1226833094 instance=ExtResource("2")]
+transform = Transform3D(0.9428265, 0.3309316, 0.039529562, -0.33153346, 0.94339484, 0.009598017, -0.0341157, -0.022154622, 0.9991722, 2.0380127, 0.6812618, -2.3254921)
+
+[node name="NorthRoadB" parent="CityDistrict" unique_id=539380584 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="SouthRoadA" parent="CityDistrict" unique_id=59637977 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="SouthRoadB" parent="CityDistrict" unique_id=178656096 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
+
+[node name="EastRoadA" parent="CityDistrict" unique_id=99749798 instance=ExtResource("2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 0)
+
+[node name="EastRoadB" parent="CityDistrict" unique_id=714184777 instance=ExtResource("2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18, 0, 0)
+
+[node name="WestRoadA" parent="CityDistrict" unique_id=1363499681 instance=ExtResource("2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 0, 0)
+
+[node name="WestRoadB" parent="CityDistrict" unique_id=2021411817 instance=ExtResource("2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18, 0, 0)
+
+[node name="NorthTSplit" parent="CityDistrict" unique_id=1562473742 instance=ExtResource("21")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -24)
+
+[node name="SouthTSplit" parent="CityDistrict" unique_id=776088 instance=ExtResource("21")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 24)
+
+[node name="WestTSplit" parent="CityDistrict" unique_id=1784649401 instance=ExtResource("21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24, 0, 0)
+
+[node name="EastTSplit" parent="CityDistrict" unique_id=141013745 instance=ExtResource("21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+
+[node name="NorthWestCorner" parent="CityDistrict" unique_id=1855625584 instance=ExtResource("3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -24, 0, -24)
+
+[node name="NorthEastCorner" parent="CityDistrict" unique_id=909104012 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -24)
+
+[node name="SouthWestCorner" parent="CityDistrict" unique_id=365123381 instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24, 0, 24)
+
+[node name="SouthEastCorner" parent="CityDistrict" unique_id=240632791 instance=ExtResource("3")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24, 0, 24)
+
+[node name="NorthJunctionWest" parent="CityDistrict" unique_id=1604924243 instance=ExtResource("4")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -24)
+
+[node name="NorthJunctionEast" parent="CityDistrict" unique_id=3145957 instance=ExtResource("4")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, -24)
+
+[node name="SouthJunctionWest" parent="CityDistrict" unique_id=1452407002 instance=ExtResource("4")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, 0, 24)
+
+[node name="SouthJunctionEast" parent="CityDistrict" unique_id=68649838 instance=ExtResource("4")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12, 0, 24)
+
+[node name="WestJunctionNorth" parent="CityDistrict" unique_id=1690329139 instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24, 0, -12)
+
+[node name="WestJunctionSouth" parent="CityDistrict" unique_id=1047449016 instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24, 0, 12)
+
+[node name="EastJunctionNorth" parent="CityDistrict" unique_id=488362241 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -12)
+
+[node name="EastJunctionSouth" parent="CityDistrict" unique_id=517691820 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 12)
+
+[node name="BuildingWestNorth" parent="CityDistrict" unique_id=336358101 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+
+[node name="BuildingEastNorth" parent="CityDistrict" unique_id=928452332 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -18)
+
+[node name="BuildingWestSouth" parent="CityDistrict" unique_id=1575217652 instance=ExtResource("7")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -18, 0, 18)
+
+[node name="BuildingEastSouth" parent="CityDistrict" unique_id=82917675 instance=ExtResource("8")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 0, 18)
+
+[node name="BuildingNorthRowA" parent="CityDistrict" unique_id=855538882 instance=ExtResource("9")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, -30)
+
+[node name="BuildingNorthRowB" parent="CityDistrict" unique_id=341087208 instance=ExtResource("10")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, -30)
+
+[node name="BuildingSouthRowA" parent="CityDistrict" unique_id=774033923 instance=ExtResource("11")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 0, 30)
+
+[node name="BuildingSouthRowB" parent="CityDistrict" unique_id=470780659 instance=ExtResource("12")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 30)
+
+[node name="BuildingWestRowA" parent="CityDistrict" unique_id=1528042714 instance=ExtResource("10")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -30, 0, -6)
+
+[node name="BuildingWestRowB" parent="CityDistrict" unique_id=650029150 instance=ExtResource("5")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -30, 0, 6)
+
+[node name="BuildingEastRowA" parent="CityDistrict" unique_id=180047987 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
+
+[node name="BuildingEastRowB" parent="CityDistrict" unique_id=51807004 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 6)
+
+[node name="PoliceCar" parent="CityDistrict" unique_id=1878142055 instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -1.5)
+
+[node name="Taxi" parent="CityDistrict" unique_id=988854703 instance=ExtResource("14")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 1.5)
+
+[node name="Sedan" parent="CityDistrict" unique_id=428239391 instance=ExtResource("15")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.5, 0, -8)
+
+[node name="Stationwagon" parent="CityDistrict" unique_id=156998613 instance=ExtResource("16")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.5, 0, 8)
+
+[node name="StreetlightNW" parent="CityDistrict" unique_id=162382399 instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -4.5)
+
+[node name="StreetlightNE" parent="CityDistrict" unique_id=1110463317 instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -4.5)
+
+[node name="StreetlightSW" parent="CityDistrict" unique_id=1097462887 instance=ExtResource("17")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.5, 0, 4.5)
+
+[node name="StreetlightSE" parent="CityDistrict" unique_id=131298570 instance=ExtResource("17")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.5, 0, 4.5)
+
+[node name="StreetlightNorthA" parent="CityDistrict" unique_id=1567031773 instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
+
+[node name="StreetlightNorthB" parent="CityDistrict" unique_id=1198348467 instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
+
+[node name="StreetlightSouthA" parent="CityDistrict" unique_id=731341047 instance=ExtResource("17")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10, 0, 20)
+
+[node name="StreetlightSouthB" parent="CityDistrict" unique_id=1722713462 instance=ExtResource("17")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10, 0, 20)
+
+[node name="BenchParkA" parent="CityDistrict" unique_id=284787629 instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -3)
+
+[node name="BenchParkB" parent="CityDistrict" unique_id=940291453 instance=ExtResource("18")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14, 0, 3)
+
+[node name="DumpsterAlley" parent="CityDistrict" unique_id=1705946730 instance=ExtResource("19")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -26, 0, 10)
+
+[node name="Watertower" parent="CityDistrict" unique_id=1213370325 instance=ExtResource("20")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -34, 0, -30)
+
+[node name="TrafficNorth" parent="CityDistrict" unique_id=2075437756 instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5)
+
+[node name="TrafficSouth" parent="CityDistrict" unique_id=1843688722 instance=ExtResource("23")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.5, 0, 2.5)
+
+[node name="HydrantNorth" parent="CityDistrict" unique_id=1543514849 instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -14)
+
+[node name="HydrantSouth" parent="CityDistrict" unique_id=157061204 instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 14)
+
+[node name="BushWest" parent="CityDistrict" unique_id=130024366 instance=ExtResource("25")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -14, 0, 4)
+
+[node name="BushEast" parent="CityDistrict" unique_id=721910651 instance=ExtResource("25")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 14, 0, -4)
+
+[node name="ForestDistrict" type="Node3D" parent="." unique_id=206070280]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -520, 0, 260)
+
+[node name="ForestTileA" parent="ForestDistrict" unique_id=2057244318 instance=ExtResource("26")]
+
+[node name="ForestTileB" parent="ForestDistrict" unique_id=466486843 instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -3)
+
+[node name="ForestTreesA" parent="ForestDistrict" unique_id=1411580770 instance=ExtResource("27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
+
+[node name="ForestTreesB" parent="ForestDistrict" unique_id=1294333050 instance=ExtResource("28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="LabDistrict" type="Node3D" parent="." unique_id=1489117527]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 560, 0, 280)
+
+[node name="LabTerrain" parent="LabDistrict" unique_id=1339308749 instance=ExtResource("29")]
+
+[node name="LabBase" parent="LabDistrict" unique_id=1551347243 instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="LabTower" parent="LabDistrict" unique_id=2047453905 instance=ExtResource("31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -1)
+
+[node name="LabTruck" parent="LabDistrict" unique_id=1180590256 instance=ExtResource("32")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 3, 0, 4)
+
+[node name="Actors" type="Node3D" parent="." unique_id=1169333879]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+
+[node name="Knight" parent="Actors" unique_id=865415537 instance=ExtResource("33")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -10, 0, -10)
+
+[node name="Ranger" parent="Actors" unique_id=1953786001 instance=ExtResource("34")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -8, 0, -12)
+
+[node name="SkeletonWarrior" parent="Actors" unique_id=152050079 instance=ExtResource("35")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 0, 20)
+
+[node name="SkeletonMinion" parent="Actors" unique_id=996543821 instance=ExtResource("36")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 22, 0, 18)

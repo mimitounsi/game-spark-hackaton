@@ -1,0 +1,391 @@
+[gd_scene format=3 uid="uid://b8h68v8s7buqh"]
+
+[ext_resource type="Script" path="res://scripts/zombie_game.gd" id="1_7r4gh"]
+
+[sub_resource type="Environment" id="Environment_06ytd"]
+background_mode = 2
+sky_custom_fov = 55.0
+ambient_light_source = 3
+ambient_light_color = Color(0.74, 0.78, 0.88, 1)
+ambient_light_energy = 1.9
+tonemap_mode = 2
+tonemap_exposure = 1.15
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.06
+fog_enabled = true
+fog_light_color = Color(0.88, 0.90, 0.96, 1)
+fog_density = 0.0035
+fog_sky_affect = 0.3
+ssao_enabled = true
+ssil_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hk0cp"]
+size = Vector2(280, 280)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0x0p"]
+albedo_color = Color(0.68, 0.70, 0.66, 1)
+roughness = 0.90
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mb2ud"]
+size = Vector3(280, 2, 280)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_t1i3g"]
+size = Vector2(100, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0i2a0"]
+albedo_color = Color(0.16, 0.18, 0.19, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o66aw"]
+size = Vector2(120, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8t8a"]
+albedo_color = Color(0.19, 0.34, 0.2, 1)
+roughness = 0.96
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a7t0o"]
+height = 5.0
+radius = 6.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ylo11"]
+size = Vector3(3.4, 2.4, 2.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ke0h2"]
+top_radius = 6.0
+bottom_radius = 6.0
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hm6ms"]
+albedo_color = Color(0.26, 0.78, 0.45, 0.35)
+transparency = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsh8f"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f87ie"]
+bg_color = Color(0.04, 0.05, 0.08, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mini"]
+bg_color = Color(0.03, 0.04, 0.06, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.86, 0.92, 0.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_guide"]
+top_radius = 0.55
+bottom_radius = 0.75
+height = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_guide"]
+albedo_color = Color(0.2, 0.95, 0.85, 0.42)
+emission_enabled = true
+emission = Color(0.18, 1, 0.88, 1)
+emission_energy_multiplier = 2.4
+roughness = 0.2
+transparency = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_guide"]
+radius = 0.8
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_guide_top"]
+albedo_color = Color(1, 0.96, 0.65, 0.9)
+emission_enabled = true
+emission = Color(1, 0.88, 0.42, 1)
+emission_energy_multiplier = 3.2
+roughness = 0.15
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_portal"]
+radius = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_portal"]
+top_radius = 1.8
+bottom_radius = 1.8
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_portal"]
+albedo_color = Color(0.35, 0.1, 0.9, 0.82)
+transparency = 1
+emission_enabled = true
+emission = Color(0.5, 0.15, 1.0, 1)
+emission_energy_multiplier = 2.8
+roughness = 0.1
+
+[node name="ZombieCityGame" type="Node3D"]
+script = ExtResource("1_7r4gh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_06ytd")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.538986, 0.196175, 0, 0.34202, 0.939693, -0.573576, -0.769751, 0.280166, 0, 18, 0)
+light_color = Color(1.0, 0.95, 0.84, 1)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.707107, -0.353553, -0.612372, 0, 0.866025, -0.5, 0.707107, -0.353553, -0.612372, 0, 12, 0)
+light_color = Color(0.7, 0.78, 0.95, 1)
+light_energy = 0.45
+
+[node name="GroundVisual" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_hk0cp")
+material_override = SubResource("StandardMaterial3D_h0x0p")
+
+[node name="GroundBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundBody"]
+shape = SubResource("BoxShape3D_mb2ud")
+position = Vector3(0, -1, 0)
+
+[node name="CityTint" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_t1i3g")
+material_override = SubResource("StandardMaterial3D_0i2a0")
+position = Vector3(0, 0.02, 6)
+
+[node name="ForestTint" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_o66aw")
+material_override = SubResource("StandardMaterial3D_q8t8a")
+position = Vector3(0, 0.03, 112)
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="CityDecor" type="Node3D" parent="World"]
+
+[node name="ForestDecor" type="Node3D" parent="World"]
+
+[node name="LabDecor" type="Node3D" parent="World"]
+
+[node name="Zombies" type="Node3D" parent="."]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.2, -10)
+
+[node name="StartDoorZone" type="Area3D" parent="."]
+position = Vector3(0, 1.3, -18.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartDoorZone"]
+shape = SubResource("BoxShape3D_ylo11")
+
+[node name="ExtractionZone" type="Area3D" parent="."]
+position = Vector3(0, 1.2, 152)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExtractionZone"]
+shape = SubResource("CylinderShape3D_a7t0o")
+
+[node name="Marker" type="MeshInstance3D" parent="ExtractionZone"]
+mesh = SubResource("CylinderMesh_ke0h2")
+material_override = SubResource("StandardMaterial3D_hm6ms")
+position = Vector3(0, -1.1, 0)
+
+[node name="GuideBeacon" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="GuideBeacon"]
+mesh = SubResource("CylinderMesh_guide")
+material_override = SubResource("StandardMaterial3D_guide")
+position = Vector3(0, 4, 0)
+
+[node name="TopGlow" type="MeshInstance3D" parent="GuideBeacon"]
+mesh = SubResource("SphereMesh_guide")
+material_override = SubResource("StandardMaterial3D_guide_top")
+position = Vector3(0, 8.6, 0)
+
+[node name="GuideLight" type="OmniLight3D" parent="GuideBeacon"]
+position = Vector3(0, 6.2, 0)
+light_color = Color(0.35, 1, 0.9, 1)
+light_energy = 2.6
+omni_range = 14.0
+shadow_enabled = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/HUD"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lsh8f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HUD/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Objective" type="Label" parent="CanvasLayer/HUD/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Chargement de la mission..."
+
+[node name="Status" type="Label" parent="CanvasLayer/HUD/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "Vie: --"
+
+[node name="Weapon" type="Label" parent="CanvasLayer/HUD/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "Arme: --"
+
+[node name="Help" type="Label" parent="CanvasLayer/HUD/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Commandes"
+
+[node name="MinimapPanel" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 232.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mini")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/MinimapPanel"]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/MinimapPanel/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(256, 256)
+transparent_bg = false
+
+[node name="MinimapCamera" type="Camera3D" parent="CanvasLayer/MinimapPanel/SubViewportContainer/SubViewport"]
+current = true
+size = 44.0
+projection = 1
+near = 1.0
+far = 200.0
+
+[node name="Overlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 0.72)
+
+[node name="Center" type="CenterContainer" parent="CanvasLayer/Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/Overlay/Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 180)
+theme_override_styles/panel = SubResource("StyleBoxFlat_f87ie")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Overlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CanvasLayer/Overlay/Center/Panel/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+text = "Mission"
+
+[node name="Subtitle" type="Label" parent="CanvasLayer/Overlay/Center/Panel/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 19
+text = "Appuie sur R pour recommencer"
+
+[node name="ZombieRadar" type="Control" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MagicPortal" type="Area3D" parent="."]
+position = Vector3(0, 0, 18)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MagicPortal"]
+shape = SubResource("SphereShape3D_portal")
+position = Vector3(0, 1.5, 0)
+
+[node name="PortalDisc" type="MeshInstance3D" parent="MagicPortal"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("CylinderMesh_portal")
+material_override = SubResource("StandardMaterial3D_portal")
+
+[node name="PortalLight" type="OmniLight3D" parent="MagicPortal"]
+position = Vector3(0, 1.5, 0)
+light_color = Color(0.5, 0.2, 1.0, 1)
+light_energy = 3.5
+omni_range = 9.0
+
+[node name="PortalLabel" type="Label3D" parent="MagicPortal"]
+position = Vector3(0, 3.8, 0)
+text = "PORTAIL → NIVEAU 2"
+font_size = 48
+modulate = Color(0.85, 0.65, 1.0, 1)
+billboard = 1
+
+[node name="ChronoLabel" type="Label" parent="CanvasLayer"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 48.0
+horizontal_alignment = 1
+text = "⏱ 0:00"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+
+[node name="PointsLabel" type="Label" parent="CanvasLayer"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 48.0
+horizontal_alignment = 2
+text = "⭐ 0 pts"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.3, 1.0, 0.5, 1)
+
+[node name="HelpButton" type="Button" parent="CanvasLayer"]
+visible = false
+layout_mode = 0
+offset_left = 426.0
+offset_top = 500.0
+offset_right = 726.0
+offset_bottom = 556.0
+focus_mode = 0
+text = "🩺 Aider le malade [E]"
+theme_override_font_sizes/font_size = 22
+
+[connection signal="body_entered" from="MagicPortal" to="." method="_on_portal_body_entered"]
+[connection signal="pressed" from="HelpButton" to="." method="_on_help_btn_pressed"]

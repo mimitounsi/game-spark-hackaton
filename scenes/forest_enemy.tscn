@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c15ny3sbelekq"]
+
+[ext_resource type="Script" path="res://scripts/forest_enemy.gd" id="1_s7wfq"]
+[ext_resource type="PackedScene" path="res://assets/zombies/gltf/Skeleton_Warrior.glb" id="2_6ac8j"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a8j2l"]
+radius = 0.5
+height = 1.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f4h35"]
+radius = 7.0
+
+[node name="ZombieEnemy" type="CharacterBody3D"]
+script = ExtResource("1_s7wfq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_a8j2l")
+position = Vector3(0, 1.0, 0)
+
+[node name="ZombieVisual" parent="." instance=ExtResource("2_6ac8j")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="DetectionArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("SphereShape3D_f4h35")
+position = Vector3(0, 1.0, 0)

@@ -1,0 +1,262 @@
+[gd_scene format=3]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_color = Color(0.68, 0.74, 0.78, 1)
+ambient_light_energy = 1.7
+tonemap_mode = 2
+tonemap_exposure = 1.0
+glow_enabled = true
+glow_intensity = 0.45
+fog_enabled = true
+fog_density = 0.005
+fog_sky_affect = 0.25
+ssao_enabled = true
+ssil_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(44, 8, 20)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 4.0
+radius = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.05, 0.07, 0.06, 0.28)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.58, 0.82, 0.62, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.02, 0.03, 0.03, 0.76)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.94, 0.82, 0.72)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_portal"]
+radius = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_portal"]
+top_radius = 1.8
+bottom_radius = 1.8
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_portal"]
+albedo_color = Color(0.1, 0.7, 0.35, 0.82)
+transparency = 1
+emission_enabled = true
+emission = Color(0.1, 0.9, 0.4, 1)
+emission_energy_multiplier = 2.8
+roughness = 0.1
+
+[node name="SoldierPart2" type="SoldierLevel"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.538986, 0.196175, 0, 0.34202, 0.939693, -0.573576, -0.769751, 0.280166, 0, 18, 0)
+light_color = Color(0.93, 0.9, 0.82, 1)
+light_energy = 1.75
+shadow_enabled = true
+
+[node name="MoonFill" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.707107, -0.353553, -0.612372, 0, 0.866025, -0.5, 0.707107, -0.353553, -0.612372, 0, 12, 0)
+light_color = Color(0.56, 0.68, 0.8, 1)
+light_energy = 0.4
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Environment" type="Node3D" parent="World"]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.2, 52)
+
+[node name="BridgeBlocker" type="StaticBody3D" parent="."]
+position = Vector3(0, 3, 98)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BridgeBlocker"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="BridgeVisual" type="Node3D" parent="."]
+position = Vector3(0, 0, 95)
+
+[node name="ExitZone" type="Area3D" parent="."]
+position = Vector3(0, 1.2, 128)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitZone"]
+shape = SubResource("CylinderShape3D_1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/HUD"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/HUD/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Objective" type="Label" parent="CanvasLayer/HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 5
+text = "Objective"
+
+[node name="Status" type="Label" parent="CanvasLayer/HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_constants/outline_size = 4
+text = "Status"
+
+[node name="Weapon" type="Label" parent="CanvasLayer/HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_constants/outline_size = 4
+text = "Weapon"
+
+[node name="Score" type="Label" parent="CanvasLayer/HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_constants/outline_size = 4
+text = "Score"
+
+[node name="Help" type="Label" parent="CanvasLayer/HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_constants/outline_size = 4
+text = "Help"
+
+[node name="MinimapPanel" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 250.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/MinimapPanel"]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/MinimapPanel/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(256, 256)
+transparent_bg = false
+
+[node name="MinimapCamera" type="Camera3D" parent="CanvasLayer/MinimapPanel/SubViewportContainer/SubViewport"]
+current = true
+size = 42.0
+projection = 1
+near = 1.0
+far = 220.0
+
+[node name="MarkerOverlay" type="Control" parent="CanvasLayer/MinimapPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Overlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.03, 0.54)
+
+[node name="Center" type="CenterContainer" parent="CanvasLayer/Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/Overlay/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Overlay/Center/Panel"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 0)
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="CanvasLayer/Overlay/Center/Panel/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_constants/outline_size = 6
+text = "Title"
+
+[node name="Subtitle" type="Label" parent="CanvasLayer/Overlay/Center/Panel/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 4
+text = "Subtitle"
+
+[node name="MagicPortal" type="Area3D" parent="."]
+position = Vector3(0, 0, 135)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MagicPortal"]
+shape = SubResource("SphereShape3D_portal")
+position = Vector3(0, 1.5, 0)
+
+[node name="PortalDisc" type="MeshInstance3D" parent="MagicPortal"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("CylinderMesh_portal")
+material_override = SubResource("StandardMaterial3D_portal")
+
+[node name="PortalLight" type="OmniLight3D" parent="MagicPortal"]
+position = Vector3(0, 1.5, 0)
+light_color = Color(0.1, 0.9, 0.4, 1)
+light_energy = 3.5
+omni_range = 9.0
+
+[node name="PortalLabel" type="Label3D" parent="MagicPortal"]
+position = Vector3(0, 3.8, 0)
+text = "PORTAIL → NIVEAU 3"
+font_size = 48
+modulate = Color(0.5, 1.0, 0.65, 1)
+billboard = 1
+
+[connection signal="body_entered" from="MagicPortal" to="." method="_on_portal_body_entered"]

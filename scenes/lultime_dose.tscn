@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[node name="LUltimeDose" type="SparkCompetitionScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0862745, 0.101961, 0.129412, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="VBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Phase" type="Label" parent="Margin/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.745098, 0.8, 0.882353, 1)
+theme_override_font_sizes/font_size = 20
+text = "Partie"
+
+[node name="Title" type="Label" parent="Margin/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.94902, 0.901961, 1)
+theme_override_font_sizes/font_size = 34
+text = "L'Ultime Dose"
+
+[node name="Subtitle" type="Label" parent="Margin/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.811765, 0.835294, 0.878431, 1)
+theme_override_font_sizes/font_size = 16
+text = "Prototype C++ Godot - Competition SPARK - Guerre et Charite Humaine"
+
+[node name="PromptPanel" type="PanelContainer" parent="Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Prompt" type="RichTextLabel" parent="Margin/Content/PromptPanel"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.94902, 0.956863, 0.976471, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "Chargement..."
+
+[node name="Body" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Sidebar" type="VBoxContainer" parent="Margin/Content/Body"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/Content/Body/Sidebar"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StatsScroll" type="ScrollContainer" parent="Margin/Content/Body/Sidebar/StatsPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Stats" type="RichTextLabel" parent="Margin/Content/Body/Sidebar/StatsPanel/StatsScroll"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = false
+scroll_active = true
+theme_override_colors/default_color = Color(0.882353, 0.913725, 0.964706, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "Stats"
+
+[node name="GuidePanel" type="PanelContainer" parent="Margin/Content/Body/Sidebar"]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="Guide" type="RichTextLabel" parent="Margin/Content/Body/Sidebar/GuidePanel"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.835294, 0.858824, 0.905882, 1)
+theme_override_font_sizes/normal_font_size = 16
+text = "[b]Objectif competition[/b]\n- 1 niveau jouable\n- choix interactifs\n- ressources limitees\n- consequences visibles\n- 2 fins\n\n[b]Roles[/b]\nLeila : medecin\nIdriss : soldat\nNassim : ingenieur"
+
+[node name="Main" type="VBoxContainer" parent="Margin/Content/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="FeedbackPanel" type="PanelContainer" parent="Margin/Content/Body/Main"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Feedback" type="RichTextLabel" parent="Margin/Content/Body/Main/FeedbackPanel"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.988235, 0.909804, 0.678431, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "Consequence visible"
+
+[node name="Choices" type="VBoxContainer" parent="Margin/Content/Body/Main"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 14
+
+[node name="ChoiceA" type="Button" parent="Margin/Content/Body/Main/Choices"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Choix A"
+
+[node name="ChoiceB" type="Button" parent="Margin/Content/Body/Main/Choices"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Choix B"

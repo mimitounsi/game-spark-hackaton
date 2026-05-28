@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Large dependency folders (too big for GitHub, not original code)
+cpp/godot-cpp/
+external/Starter-Kit-City-Builder/
+
+# C++ build artifacts
+cpp/bin/
+cpp/.sconsign.dblite
+
+# Visual Studio and Intellisense Cache
+.vs/
+*.ipch
+*.db
+*.sln
+*.obj
+*.pdb
+
